@@ -1,0 +1,1535 @@
+/* ============================================================
+   Privacy Date / Passcode Lock Gate (WelcomeCurtain)
+   ============================================================ */
+.lock-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.lock-gate__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage-primary);
+}
+
+.lock-boxes {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: text;
+  max-width: 100%;
+}
+
+.lock-boxes--date {
+  gap: 6px;
+}
+
+.lock-slot-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lock-date-sep {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--rose-primary);
+  opacity: 0.75;
+  user-select: none;
+  margin-right: 1px;
+}
+
+.lock-boxes.is-shaking {
+  animation: gentleShake 0.42s ease-in-out both;
+}
+
+.lock-box {
+  width: 52px;
+  height: 58px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-rose);
+  background: var(--surface-item);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  color: var(--rose-deep);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.lock-boxes--date .lock-box {
+  width: clamp(32px, 8.2vw, 42px);
+  height: clamp(42px, 10.5vw, 50px);
+  border-radius: 11px;
+  font-size: 1.35rem;
+}
+
+.lock-box.is-filled {
+  border-color: var(--rose-primary);
+  background: var(--rose-soft);
+  transform: translateY(-1px);
+}
+
+.lock-box.is-cursor {
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.lock-hidden-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px; /* Prevents iOS auto-zoom on focus */
+}
+
+.lock-gate__hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.lock-gate__error {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--rose-deep);
+  font-weight: 500;
+}
+
+.lock-unlocked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--radius-full);
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+  font-size: 0.77rem;
+  font-weight: 600;
+  animation: scalePop 0.3s var(--ease-botanical) both;
+}
+
+/* ============================================================
+   Season Picker inside Theme Switcher Popover
+   ============================================================ */
+.theme-menu {
+  width: 256px;
+}
+
+.theme-menu__divider {
+  height: 1px;
+  margin: 6px 6px;
+  background: var(--border-hairline);
+}
+
+.theme-menu__title--row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.theme-menu__season-hint {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.season-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 2px 4px 4px;
+}
+
+.season-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.73rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.season-chip:hover {
+  border-color: var(--border-rose);
+  color: var(--ink-primary);
+}
+
+.season-chip.is-selected {
+  background: var(--rose-soft);
+  border-color: var(--rose-primary);
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Together Time Card (Birlikte Geçen Zaman)
+   ============================================================ */
+.together-card {
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3.5vw, 28px) clamp(20px, 4vw, 32px);
+  background: var(--surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card-edge);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.together-card__left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.together-card__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+}
+
+.together-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 3vw, 1.82rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.together-card__since {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.together-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(60px, 1fr));
+  gap: 8px;
+}
+
+.together-metric {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-item);
+  border: 1px solid var(--border-hairline);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.together-metric__val {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.together-metric__lbl {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.breath-launch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(88, 114, 95, 0.34);
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease-botanical), background-color 0.2s ease;
+}
+
+.breath-launch-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(88, 114, 95, 0.22);
+}
+
+.keepsake-breath-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-item);
+  color: var(--sage-primary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.keepsake-breath-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--sage-primary);
+}
+
+/* ============================================================
+   Wax-Sealed "Ne Zaman Aç?" Envelopes
+   ============================================================ */
+.open-when-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.envelope-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.envelope-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 18px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px -12px rgba(48, 41, 36, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  color: var(--ink-primary);
+  transition: transform 0.28s var(--ease-botanical), border-color 0.24s ease, box-shadow 0.28s ease;
+}
+
+.envelope-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--seal-color);
+  box-shadow: var(--shadow-lift);
+}
+
+.envelope-card__flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(180deg, var(--surface-subtle), transparent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.envelope-card__seal {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--seal-color);
+  color: #fffdf9;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 6px 14px -4px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.22);
+  transition: transform 0.28s var(--ease-botanical);
+}
+
+.envelope-card:hover .envelope-card__seal {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.envelope-card.is-opened .envelope-card__seal {
+  opacity: 0.85;
+}
+
+.envelope-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.envelope-card__flower {
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.envelope-card__label {
+  font-family: var(--font-serif);
+  font-size: 1.26rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.envelope-card__status {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.envelope-card.is-opened .envelope-card__status {
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+}
+
+/* ============================================================
+   Conservatory Duo: Love Jar + Wish Journal
+   ============================================================ */
+.conservatory-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.jar-card,
+.journal-card {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 32px);
+  background: var(--surface-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card-edge);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jar-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jar-card__counter {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+}
+
+.jar-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.jar-card__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.jar-stage {
+  margin-top: 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.jar-visual-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-item);
+  color: var(--ink-primary);
+  width: 100%;
+  transition: transform 0.25s var(--ease-botanical), border-color 0.22s ease;
+}
+
+.jar-visual-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-rose);
+}
+
+.jar-visual-btn.is-shaking .jar-svg {
+  animation: jarWiggle 0.42s ease-in-out both;
+}
+
+.jar-svg {
+  width: 112px;
+  height: auto;
+  color: var(--ink-secondary);
+}
+
+.jar-visual-btn__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  background: var(--rose-soft);
+  border: 1px solid var(--border-rose);
+  color: var(--rose-deep);
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+
+.jar-note-slot {
+  width: 100%;
+}
+
+.jar-note-placeholder {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.jar-note-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-item);
+  border: 1px solid var(--border-rose);
+  animation: cardReveal 0.36s var(--ease-botanical) both;
+}
+
+.jar-note-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.jar-note-card__flower {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--rose-deep);
+}
+
+.jar-fav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.jar-fav-btn:hover,
+.jar-fav-btn.is-fav {
+  border-color: var(--rose-primary);
+  color: var(--rose-primary);
+  background: var(--rose-soft);
+}
+
+.jar-note-card__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+/* ============================================================
+   Wish Journal (Küçük Mutluluklar & Dilek Defteri)
+   ============================================================ */
+.journal-recall-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-item);
+  color: var(--sage-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease;
+}
+
+.journal-recall-btn:hover {
+  border-color: var(--sage-primary);
+}
+
+.journal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.journal-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.journal-cat-pill {
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.journal-cat-pill.is-selected {
+  background: var(--sage-soft);
+  border-color: rgba(88, 114, 95, 0.36);
+  color: var(--sage-primary);
+  font-weight: 600;
+}
+
+.journal-textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 82px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-item);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  transition: border-color 0.2s ease;
+}
+
+.journal-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.journal-textarea:focus {
+  outline: none;
+  border-color: var(--rose-primary);
+}
+
+.journal-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.journal-char-count {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.journal-form__footer button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.journal-spotlight {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--gold-soft);
+  border: 1px solid rgba(184, 140, 74, 0.32);
+  animation: cardReveal 0.3s var(--ease-botanical) both;
+}
+
+.journal-spotlight__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--gold-ink);
+  margin-bottom: 4px;
+}
+
+.journal-spotlight__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ink-primary);
+}
+
+.journal-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.journal-item {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-item);
+  border: 1px solid var(--border-hairline);
+}
+
+.journal-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.journal-item__cat {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sage-primary);
+}
+
+.journal-item__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journal-item__date {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.journal-item__del {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+
+.journal-item__del:hover {
+  color: var(--rose-deep);
+  background: var(--rose-soft);
+}
+
+.journal-item__text {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-primary);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Shared Modals (Breathing Flower & Open-When Letter)
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(20, 24, 22, 0.56);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  animation: fadeIn 0.24s ease both;
+}
+
+.modal-card {
+  width: min(560px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 34px);
+  background: var(--surface-drawer);
+  border: 1px solid var(--border-rose);
+  box-shadow: var(--shadow-lift);
+  animation: cardReveal 0.32s var(--ease-botanical) both;
+}
+
+.modal-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-card__title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--sage-primary);
+}
+
+.modal-card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.modal-card__sub {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* Breathing Flower Animation */
+.breath-stage {
+  padding: 26px 8px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.breath-flower {
+  position: relative;
+  width: 188px;
+  height: 188px;
+  display: grid;
+  place-items: center;
+  color: var(--rose-primary);
+}
+
+.breath-flower__halo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--rose-soft), transparent 72%);
+  transition: transform 4s ease-in-out, opacity 1.5s ease;
+}
+
+.breath-flower__svg {
+  width: 176px;
+  height: 176px;
+  position: relative;
+  z-index: 1;
+  transition: transform 4s ease-in-out;
+}
+
+.breath-flower--inhale .breath-flower__svg {
+  transform: scale(1.16) rotate(16deg);
+  transition-duration: 4s;
+}
+
+.breath-flower--inhale .breath-flower__halo {
+  transform: scale(1.3);
+  transition-duration: 4s;
+}
+
+.breath-flower--hold .breath-flower__svg {
+  transform: scale(1.16) rotate(22deg);
+  transition-duration: 4s;
+}
+
+.breath-flower--exhale .breath-flower__svg {
+  transform: scale(0.76) rotate(0deg);
+  transition-duration: 6s;
+}
+
+.breath-flower--exhale .breath-flower__halo {
+  transform: scale(0.84);
+  transition-duration: 6s;
+}
+
+.breath-flower--done .breath-flower__svg {
+  transform: scale(1) rotate(0deg);
+  transition-duration: 1.2s;
+}
+
+.breath-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.breath-cue__count {
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--rose-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.breath-cue__phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.breath-cue__guidance {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.breath-cue__cycle {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.breath-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Open-When Letter Modal */
+.letter-modal__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--radius-full);
+  background: var(--rose-soft);
+  border: 1px solid var(--border-rose);
+  color: var(--rose-deep);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.letter-modal__body {
+  padding-top: 16px;
+  text-align: center;
+}
+
+.letter-modal__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.letter-modal__opening {
+  margin: 10px auto 0;
+  max-width: 42ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.24rem;
+  color: var(--rose-deep);
+}
+
+.letter-modal__paragraphs {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
+
+.letter-modal__paragraphs p {
+  margin: 0;
+}
+
+.letter-modal__footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.letter-modal__closing {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--ink-primary);
+}
+
+/* ============================================================
+   Responsive Breakpoints for Conservatory Sections
+   ============================================================ */
+@media (max-width: 900px) {
+  .envelope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .conservatory-duo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .together-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .together-card__cta {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .envelope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .envelope-card {
+    padding: 24px 12px 14px;
+  }
+
+  .envelope-card__label {
+    font-size: 1.08rem;
+  }
+
+  .together-card__metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .together-metric {
+    padding: 8px 4px;
+  }
+
+  .together-metric__val {
+    font-size: 1.25rem;
+  }
+
+  .lock-box {
+    width: 46px;
+    height: 52px;
+  }
+
+  .lock-boxes--date {
+    gap: 4px;
+  }
+
+  .lock-boxes--date .lock-slot-wrap {
+    gap: 4px;
+  }
+
+  .lock-boxes--date .lock-box {
+    width: clamp(28px, 7.8vw, 35px);
+    height: 42px;
+    border-radius: 9px;
+  }
+}
+
+@keyframes gentleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes jarWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+  55% {
+    transform: rotate(6deg) scale(1.03);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* ============================================================
+   Botanical Section Quick-Navigation Bar
+   ============================================================ */
+.section-nav {
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-header);
+}
+
+.section-nav__inner {
+  max-width: var(--max-content);
+  margin: 0 auto;
+  padding: 7px clamp(12px, 4vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-nav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.section-nav__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s var(--ease-botanical);
+}
+
+.section-nav__pill:hover {
+  color: var(--ink-primary);
+  background: var(--surface-subtle);
+}
+
+.section-nav__pill.is-active {
+  background: var(--rose-soft);
+  border-color: var(--border-rose);
+  color: var(--rose-deep);
+  font-weight: 600;
+}
+
+.section-anchor {
+  scroll-margin-top: 118px;
+}
+
+.section-anchor--stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vw, 28px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keepsake & Love Jar PNG Save Actions */
+.keepsake-card__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jar-note-card__btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============================================================
+   Date Ideas Deck ("Bugün Birlikte Ne Yapalım?")
+   ============================================================ */
+.date-idea-reveal {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-item);
+  border: 1px solid var(--border-rose);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: cardReveal 0.34s var(--ease-botanical) both;
+}
+
+.date-idea-reveal.is-flipping {
+  opacity: 0.72;
+  transform: scale(0.985);
+}
+
+.date-idea-reveal__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+.date-idea-reveal__vibe {
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+  font-weight: 600;
+}
+
+.date-idea-reveal__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-muted);
+}
+
+.date-idea-reveal__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+.date-idea-reveal__desc {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.date-idea-reveal__touch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+}
+
+.date-idea-reveal__touch svg {
+  flex-shrink: 0;
+  color: var(--gold-accent);
+}
+
+.date-ideas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 15px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-item);
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.date-save-btn:hover,
+.date-save-btn.is-saved {
+  border-color: rgba(88, 114, 95, 0.4);
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+}
+
+.saved-dates-strip {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saved-dates-strip__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.saved-dates-strip__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.saved-dates-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-item);
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.saved-dates-chip:hover {
+  border-color: var(--border-rose);
+  color: var(--ink-primary);
+}
+
+/* ============================================================
+   Future Date-Locked Time Capsule ("Zaman Kapsülü")
+   ============================================================ */
+.capsule-vault {
+  flex: 1;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-item);
+  border: 1px solid rgba(184, 140, 74, 0.34);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.capsule-vault__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.capsule-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.capsule-status-pill.is-unlocked {
+  background: var(--sage-soft);
+  color: var(--sage-primary);
+}
+
+.capsule-vault__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.capsule-vault__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+.capsule-vault__teaser {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.capsule-mini-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.capsule-mini-unit {
+  padding: 10px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.capsule-mini-unit strong {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.capsule-mini-unit span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.capsule-vault__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.capsule-vault__sealed {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.capsule-creator-form {
+  margin-top: 2px;
+}
+
+.capsule-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--surface-item);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+}
+
+.capsule-input:focus {
+  outline: none;
+  border-color: var(--rose-primary);
+}
+
+.capsule-date-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.capsule-date-label .capsule-input {
+  width: auto;
+  flex: 1;
+}
+
+@media (max-width: 720px) {
+  .section-nav__inner {
+    justify-content: flex-start;
+  }
+}
+
+/* Live Surprise Mode Sealed Pills */
+.special-days-item__sealed {
+  margin: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.capsule-locked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--gold-soft);
+  border: 1px solid rgba(184, 140, 74, 0.34);
+  color: var(--gold-ink);
+  font-size: 0.79rem;
+  font-weight: 600;
+}

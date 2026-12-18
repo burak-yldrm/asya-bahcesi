@@ -1,0 +1,20 @@
+{
+  "name": "Asya’nın Bahçesi — Sana Özel",
+  "short_name": "Asya’nın Bahçesi",
+  "description": "Huzurlu müzik, çiçekli ruh hali kartları, mühürlü mektuplar ve özel günler için sana özel dijital bahçe.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icons/garden-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

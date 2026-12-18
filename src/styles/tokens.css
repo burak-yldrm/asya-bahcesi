@@ -1,0 +1,163 @@
+:root,
+:root[data-theme='day'] {
+  color-scheme: light;
+
+  /* Palette — Sunlit Botanical Conservatory (Gündüz) */
+  --bg-ivory: #faf6f0;
+  --bg-blush: #f4e8e3;
+  --bg-sage-tint: #eef2ec;
+  --surface-card: rgba(255, 252, 248, 0.84);
+  --surface-card-strong: rgba(255, 253, 250, 0.94);
+  --surface-card-solid: #fffcf8;
+  --surface-header: rgba(250, 246, 240, 0.78);
+  --surface-popover: rgba(255, 253, 250, 0.97);
+  --surface-drawer: #fdfaf5;
+  --surface-item: #fffdfb;
+  --surface-subtle: rgba(244, 236, 230, 0.45);
+  --surface-pill-bg: rgba(255, 250, 248, 0.9);
+  --surface-icon-circle: rgba(255, 255, 255, 0.78);
+
+  --ink-primary: #263129;
+  --ink-secondary: #536056;
+  --ink-muted: #7a857c;
+
+  --rose-primary: #bd7782;
+  --rose-deep: #9c5965;
+  --rose-soft: rgba(189, 119, 130, 0.14);
+
+  --sage-primary: #58725f;
+  --sage-soft: rgba(88, 114, 95, 0.13);
+
+  --gold-accent: #b88c4a;
+  --gold-ink: #8c662d;
+  --gold-soft: rgba(184, 140, 74, 0.14);
+
+  --border-hairline: rgba(74, 90, 78, 0.12);
+  --border-rose: rgba(189, 119, 130, 0.28);
+  --border-card-edge: rgba(255, 255, 255, 0.85);
+
+  --backdrop-grad-1: rgba(244, 226, 222, 0.55);
+  --backdrop-grad-2: rgba(226, 236, 223, 0.5);
+  --glow-1: #f0d7d8;
+  --glow-2: #dbe6d7;
+  --curtain-bg: radial-gradient(circle at 50% 42%, rgba(255, 252, 248, 0.94), rgba(250, 246, 240, 0.98) 68%);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 12px 36px -16px rgba(48, 41, 36, 0.12), 0 2px 8px -2px rgba(48, 41, 36, 0.05);
+  --shadow-lift: 0 20px 44px -16px rgba(56, 44, 42, 0.18), 0 4px 12px -4px rgba(56, 44, 42, 0.08);
+  --shadow-pill: 0 12px 32px -8px rgba(42, 48, 44, 0.18);
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-botanical: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-content: 1020px;
+}
+
+/* ============================================================
+   Evening Theme — Golden-Hour Rose Dusk (Akşam: 18:00 – 21:59)
+   ============================================================ */
+:root[data-theme='evening'] {
+  color-scheme: dark;
+
+  --bg-ivory: #21181c;
+  --bg-blush: #2e2126;
+  --bg-sage-tint: #232a25;
+  --surface-card: rgba(42, 31, 36, 0.78);
+  --surface-card-strong: rgba(48, 35, 41, 0.90);
+  --surface-card-solid: #2d2126;
+  --surface-header: rgba(33, 24, 28, 0.80);
+  --surface-popover: rgba(44, 32, 37, 0.96);
+  --surface-drawer: #241a1e;
+  --surface-item: rgba(54, 40, 46, 0.78);
+  --surface-subtle: rgba(255, 224, 210, 0.07);
+  --surface-pill-bg: rgba(54, 40, 46, 0.84);
+  --surface-icon-circle: rgba(255, 238, 228, 0.08);
+
+  --ink-primary: #f6ede6;
+  --ink-secondary: #d4c3bc;
+  --ink-muted: #a6928b;
+
+  --rose-primary: #e09ca8;
+  --rose-deep: #edb2bc;
+  --rose-soft: rgba(224, 156, 168, 0.17);
+
+  --sage-primary: #98b9a1;
+  --sage-soft: rgba(152, 185, 161, 0.15);
+
+  --gold-accent: #dfaf6b;
+  --gold-ink: #f0c98d;
+  --gold-soft: rgba(223, 175, 107, 0.16);
+
+  --border-hairline: rgba(246, 224, 212, 0.12);
+  --border-rose: rgba(224, 156, 168, 0.30);
+  --border-card-edge: rgba(255, 228, 212, 0.14);
+
+  --backdrop-grad-1: rgba(168, 92, 102, 0.24);
+  --backdrop-grad-2: rgba(196, 134, 78, 0.18);
+  --glow-1: #6b3540;
+  --glow-2: #6b4e30;
+  --curtain-bg: radial-gradient(circle at 50% 42%, rgba(44, 32, 37, 0.92), rgba(33, 24, 28, 0.98) 70%);
+
+  --shadow-soft: 0 14px 40px -16px rgba(0, 0, 0, 0.45), 0 2px 10px -2px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 22px 48px -16px rgba(0, 0, 0, 0.56), 0 4px 14px -4px rgba(0, 0, 0, 0.34);
+  --shadow-pill: 0 14px 36px -8px rgba(0, 0, 0, 0.55);
+}
+
+/* ============================================================
+   Night Theme — Starlit Midnight Conservatory (Gece: 22:00 – 05:59)
+   ============================================================ */
+:root[data-theme='night'] {
+  color-scheme: dark;
+
+  --bg-ivory: #101716;
+  --bg-blush: #192222;
+  --bg-sage-tint: #15211d;
+  --surface-card: rgba(22, 32, 30, 0.80);
+  --surface-card-strong: rgba(26, 38, 36, 0.90);
+  --surface-card-solid: #182321;
+  --surface-header: rgba(16, 23, 22, 0.82);
+  --surface-popover: rgba(24, 35, 33, 0.97);
+  --surface-drawer: #131c1a;
+  --surface-item: rgba(31, 44, 41, 0.80);
+  --surface-subtle: rgba(215, 236, 228, 0.06);
+  --surface-pill-bg: rgba(30, 43, 40, 0.86);
+  --surface-icon-circle: rgba(220, 240, 232, 0.07);
+
+  --ink-primary: #ecf2ee;
+  --ink-secondary: #bcc9c2;
+  --ink-muted: #8a9b93;
+
+  --rose-primary: #d89aa6;
+  --rose-deep: #e8b4be;
+  --rose-soft: rgba(216, 154, 166, 0.16);
+
+  --sage-primary: #94baa4;
+  --sage-soft: rgba(148, 186, 164, 0.15);
+
+  --gold-accent: #d8b578;
+  --gold-ink: #ebd09b;
+  --gold-soft: rgba(216, 181, 120, 0.15);
+
+  --border-hairline: rgba(212, 232, 222, 0.11);
+  --border-rose: rgba(216, 154, 166, 0.28);
+  --border-card-edge: rgba(212, 236, 224, 0.12);
+
+  --backdrop-grad-1: rgba(74, 108, 98, 0.20);
+  --backdrop-grad-2: rgba(114, 84, 118, 0.18);
+  --glow-1: #233c36;
+  --glow-2: #352b44;
+  --curtain-bg: radial-gradient(circle at 50% 42%, rgba(24, 36, 34, 0.92), rgba(16, 23, 22, 0.98) 70%);
+
+  --shadow-soft: 0 14px 40px -16px rgba(0, 0, 0, 0.55), 0 2px 10px -2px rgba(0, 0, 0, 0.34);
+  --shadow-lift: 0 24px 52px -16px rgba(0, 0, 0, 0.65), 0 4px 16px -4px rgba(0, 0, 0, 0.4);
+  --shadow-pill: 0 14px 36px -8px rgba(0, 0, 0, 0.62);
+}
